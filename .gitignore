@@ -1,0 +1,25 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Testing cache
+.pytest_cache/
+
+# Local databases and logs
+*.db
+*.sqlite3
+*.log
+
+# Private security reports
+reports/private/
