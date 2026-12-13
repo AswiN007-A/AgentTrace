@@ -276,6 +276,17 @@ AgentTrace explores the following cybersecurity concepts:
 |---|---|---|---|
 | AT-001 | Missing document-level authorization | CWE-862 | Intentionally present in training lab |
 
+## Security Validation
+
+- Total automated tests: 30
+- Passed: 27
+- Unexpected failures: 0
+- Expected failures: 3 (AT-001)
+- Dependency audit: No known vulnerabilities found
+- Dependency compatibility: No broken requirements found
+- Vulnerable lab disabled by default
+- Isolated lab testing
+
 ### AT-001 — Missing Authorization
 
 The intentionally vulnerable agent simulation does not consistently enforce the document authorization policy.
