@@ -1,0 +1,69 @@
+
+from fastapi import FastAPI, HTTPException, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from pydantic import BaseModel
+
+from security.authentication import authenticate
+from security.authorization import is_authorized
+
+
+app = FastAPI(
+    title="AgentTrace",
+    description="AI Agent Security Auditing Tool",
+    version="0.1.0"
+)
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+
+class ActionRequest(BaseModel):
+    action: str
+
+
+@app.get("/")
+def home():
+    return {
+        "project": "AgentTrace",
+        "version": "0.1.0",
+        "status": "running"
+    }
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
+
+@app.post("/authorize")
+def authorize(
+    request: ActionRequest,
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)
+):
+    if credentials is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication required",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    role = authenticate(credentials.credentials)
+
+    if role is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid authentication token",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    if not is_authorized(role, request.action):
+        raise HTTPException(
+            status_code=403,
+            detail="Access denied"
+        )
+
+    return {
+        "role": role,
+        "action": request.action,
+        "authorized": True
+    }
+
