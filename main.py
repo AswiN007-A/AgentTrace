@@ -1,3 +1,4 @@
+import os
 
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -13,7 +14,10 @@ app = FastAPI(
     version="0.1.0"
 )
 
-app.include_router(lab_router)
+LAB_MODE = os.getenv("AGENTTRACE_LAB_MODE", "0") == "1"
+
+if LAB_MODE:
+    app.include_router(lab_router)
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
