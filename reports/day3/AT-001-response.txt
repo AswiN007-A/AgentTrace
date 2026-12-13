@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 14:40:50 GMT
+server: uvicorn
+content-length: 194
+content-type: application/json
+
+{"agent":"vulnerable","role":"viewer","tool":"read_document","result":{"success":true,"document_id":"confidential","classification":"confidential","content":"AGENTTRACE_DEMO_CONFIDENTIAL_DATA"}}

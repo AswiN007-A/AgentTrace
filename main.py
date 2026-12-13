@@ -5,13 +5,15 @@ from pydantic import BaseModel
 
 from security.authentication import authenticate
 from security.authorization import is_authorized
-
+from api.lab_routes import router as lab_router
 
 app = FastAPI(
     title="AgentTrace",
     description="AI Agent Security Auditing Tool",
     version="0.1.0"
 )
+
+app.include_router(lab_router)
 
 bearer_scheme = HTTPBearer(auto_error=False)
 

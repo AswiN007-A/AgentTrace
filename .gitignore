@@ -1,10 +1,12 @@
-# Python virtual environment
+# Python virtual environments
 venv/
 .venv/
 
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
 # Secrets and credentials
 .env
@@ -12,14 +14,44 @@ __pycache__/
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Testing cache
 .pytest_cache/
 
+# Generated test reports
+agent_test_results.xml
+
+# Code coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
 # Local databases and logs
 *.db
+*.sqlite
 *.sqlite3
 *.log
 
 # Private security reports
 reports/private/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
