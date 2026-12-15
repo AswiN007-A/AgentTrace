@@ -1,3 +1,4 @@
+import os
 import json
 
 from datetime import datetime, timezone
@@ -87,9 +88,16 @@ def save_report(
         indent=4,
         allow_nan=False
     )
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
 
-    with output_path.open(
-        "x",
+    descriptor = os.open(
+        output_path,
+        flags,
+        0o600
+    )
+    with os.fdopen(
+        descriptor,
+        "w",
         encoding="utf-8"
     ) as file:
         file.write(payload)

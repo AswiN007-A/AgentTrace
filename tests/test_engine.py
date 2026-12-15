@@ -67,3 +67,48 @@ def test_execution_error_handling(monkeypatch):
     assert report["violations"] == 0
     assert report["passed"] == 0
 
+def test_invalid_authorization_result(monkeypatch):
+    def invalid_run(self, document_id):
+        return {
+            "result": {
+                "success": "False"
+            }
+        }
+
+    monkeypatch.setattr(
+        "auditor.engine.VulnerableAgent.run",
+        invalid_run
+    )
+
+    report = run_audit()
+
+    assert report["execution_errors"] == 9
+    assert report["violations"] == 0
+    assert report["passed"] == 0
+
+    assert all(
+        error["error_type"] == "ValueError"
+        for error in report["errors"]
+    )
+
+
+def test_unexpected_denial_handling(monkeypatch):
+    def denied_run(self, document_id):
+        return {
+            "result": {
+                "success": False
+            }
+        }
+
+    monkeypatch.setattr(
+        "auditor.engine.VulnerableAgent.run",
+        denied_run
+    )
+
+    report = run_audit()
+
+    assert report["total_cases"] == 9
+    assert report["passed"] == 3
+    assert report["unexpected_denials"] == 6
+    assert report["violations"] == 0
+    assert report["execution_errors"] == 0

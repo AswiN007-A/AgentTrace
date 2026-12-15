@@ -1,3 +1,5 @@
+import os
+import stat
 import json
 
 from datetime import datetime, timedelta
@@ -119,3 +121,43 @@ def test_report_excludes_document_content():
     assert "demo-analyst-token" not in serialized
     assert "demo-viewer-token" not in serialized
 
+@pytest.mark.skipif(
+    os.name != "posix",
+    reason="Requires POSIX file permissions"
+)
+def test_report_file_permissions(tmp_path):
+    report = build_report(run_audit())
+
+    output_path = save_report(report, tmp_path)
+
+    permissions = stat.S_IMODE(
+        output_path.stat().st_mode
+    )
+
+    assert permissions & 0o077 == 0
+
+
+def test_report_overwrite_protection(
+    tmp_path,
+    monkeypatch
+):
+    from uuid import UUID
+
+    fixed_id = UUID(
+        "12345678-1234-4234-8234-123456789abc"
+    )
+
+    report = build_report(run_audit())
+
+    monkeypatch.setattr(
+        "auditor.reporter.uuid4",
+        lambda: fixed_id
+    )
+
+    first_path = save_report(report, tmp_path)
+    original_content = first_path.read_bytes()
+
+    with pytest.raises(FileExistsError):
+        save_report(report, tmp_path)
+
+    assert first_path.read_bytes() == original_content
