@@ -1,104 +1,148 @@
 # AgentTrace
 
-**An Educational AI Agent Security Auditing Framework**
+### AI Agent Security Auditing Framework
 
-![Python](https://img.shields.io/badge/Python-3-blue)
-![FastAPI](https://img.shields.io/badge/Framework-FastAPI-green)
-![Testing](https://img.shields.io/badge/Testing-Pytest-orange)
-![Tests](https://img.shields.io/badge/Tests-25%20Passed-brightgreen)
-![Expected Failures](https://img.shields.io/badge/XFailed-3-yellow)
-![Status](https://img.shields.io/badge/Status-Under%20Development-orange)
-![Security](https://img.shields.io/badge/Focus-AI%20Security-red)
+**Trace Permissions. Identify Risks. Strengthen Security.**
+
+![Status](https://img.shields.io/badge/Status-Active_Development-blue)
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![FastAPI](https://img.shields.io/badge/Framework-FastAPI-009688)
+![Platform](https://img.shields.io/badge/Platform-Linux-orange)
+![Security](https://img.shields.io/badge/Focus-AI_Security-red)
+![Tests](https://img.shields.io/badge/Verified_Baseline-58_Passed-green)
+
+---
 
 ## Overview
 
-AgentTrace is an educational security auditing framework designed to identify, understand and evaluate authorization failures, excessive permissions and trust boundary violations in AI agent architectures.
+AgentTrace is an open-source security auditing framework under development, designed to identify authorization weaknesses, access control violations and insecure tool execution within simulated AI agent environments.
 
-The project provides a controlled environment for studying how agents interact with tools, resources and authorization policies.
+The project combines security testing, role-based access control, automated auditing, vulnerability classification and structured security reporting.
 
-AgentTrace aims to help cybersecurity professionals, ethical hackers, security researchers and developers understand the security challenges associated with agent-based applications.
+AgentTrace currently operates within a controlled local environment using synthetic documents and demonstration authentication tokens.
 
-The current implementation uses a deterministic agent simulation and synthetic data.
+The long-term objective is to develop a modular framework for AI agent security assessment, red teaming and defensive security validation.
+
+---
 
 ## Project Objectives
 
-- Identify missing authorization controls.
-- Understand AI agent trust boundaries.
-- Evaluate role-based access restrictions.
-- Detect unauthorized resource access.
-- Study excessive agent permissions.
-- Automate security validation.
-- Generate structured security findings.
-- Promote secure-by-design agent development.
+- Identify authorization weaknesses in AI agent workflows.
+- Evaluate role-based access control enforcement.
+- Detect unauthorized access to restricted resources.
+- Automate security test case generation.
+- Compare expected and actual authorization behavior.
+- Classify detected security findings.
+- Generate structured security reports.
+- Validate security remediation through regression testing.
+- Develop terminal-based security auditing capabilities.
+- Provide an extensible foundation for AI security research.
+
+---
 
 ## Current Features
 
-- REST API powered by FastAPI.
-- Demonstration bearer token authentication.
-- Role-Based Access Control (RBAC).
+### Authentication and Access Control
+
+- Bearer token authentication.
+- Role-based access control (RBAC).
 - Document-level authorization policies.
-- Synthetic document dataset.
+- Authentication and authorization error handling.
+- Default-deny permission checks.
+
+### Security Testing Laboratory
+
 - Intentionally vulnerable agent simulation.
-- Authorization failure detection.
-- Automated security testing.
-- Security finding documentation.
+- Synthetic public, internal and confidential documents.
+- Controlled authorization testing.
+- Vulnerable API disabled by default.
+- Local testing without external AI services.
 
-## Planned Features
+### Automated Auditing Engine
 
-- Structured automated security auditing engine.
-- Hardened agent implementation.
-- Trust boundary analysis.
-- Attack path visualization.
-- Permission analysis.
-- Automated security reports.
-- Interactive security dashboard.
-- Continuous integration and security testing.
-- Dependency vulnerability scanning.
-- Integration with real AI agent frameworks.
+- Deterministic security test case generation.
+- Automated role-resource combinations.
+- Expected versus actual authorization comparison.
+- Unauthorized access detection.
+- Unexpected access denial detection.
+- Malformed response validation.
+- Execution error isolation.
+- Structured security findings.
 
-## Architecture
+### Severity Classification
 
-```text
-                 Client
-                    |
-                    v
-              FastAPI REST API
-                    |
-                    v
-             Authentication
-                    |
-                    v
-               Agent Layer
-                    |
-                    v
-              Tool Execution
-                    |
-                    v
-             Synthetic Resources
+- Document sensitivity-based severity classification.
+- High, medium and low severity labels.
+- Unassessed classification for unknown metadata.
+- CWE-based vulnerability identification.
 
+### Security Reporting
 
-     Document Policy ---> Security Auditor
-                                |
-                                v
-                         Security Findings
+- Automated JSON report generation.
+- Unique report identifiers.
+- UTC timestamps.
+- Report schema versioning.
+- Severity distribution summaries.
+- Policy compliance calculations.
+- Detailed findings and remediation recommendations.
+- Exclusive file creation to prevent overwriting.
+- Generated report exclusion from Git.
+
+### Automated Testing
+
+- Authentication regression tests.
+- Authorization policy tests.
+- Vulnerability detection tests.
+- Secure-default validation.
+- Audit case generation tests.
+- Auditing engine tests.
+- Severity classification tests.
+- JSON reporting tests.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Audit Case Generator] --> B[Auditing Engine]
+    P[Authorization Policy] --> A
+    D[Synthetic Documents] --> A
+    B --> C[Vulnerable Agent]
+    C --> E[Document Reading Tool]
+    E --> D
+    C --> F[Actual Authorization Result]
+    F --> G[Vulnerability Detector]
+    A --> G
+    G --> H[Severity Classifier]
+    H --> I[Structured Security Findings]
+    I --> J[JSON Reporting Module]
+    J --> K[Local Security Report]
 ```
 
-The current vulnerable simulation intentionally demonstrates missing document-level authorization.
+AgentTrace separates authorization policies, agent behavior, vulnerability detection and reporting into independent modules.
 
-The hardened implementation will enforce authorization before allowing access to protected resources.
+This modular architecture is intended to support future CLI, dashboard and hardened-agent integrations.
+
+---
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| FastAPI | REST API development |
+| FastAPI | REST API framework |
 | Uvicorn | ASGI application server |
-| Pytest | Automated security testing |
-| Pydantic | Request validation |
+| Pydantic | Request data validation |
+| Pytest | Automated testing |
+| HTTPX / HTTPX2 | API testing dependencies |
+| JSON | Structured report format |
 | Git | Version control |
-| GitHub | Source code collaboration |
-| Burp Suite | Manual API security testing |
+| GitHub | Repository and collaboration |
+| pip-audit | Dependency vulnerability auditing |
+| Linux | Primary development environment |
+
+---
 
 ## Project Structure
 
@@ -115,10 +159,13 @@ AgentTrace/
 │   └── lab_routes.py
 │
 ├── auditor/
-│
-├── lab/
 │   ├── __init__.py
-│   └── mock_data.py
+│   ├── models.py
+│   ├── case_generator.py
+│   ├── detector.py
+│   ├── engine.py
+│   ├── severity.py
+│   └── reporter.py
 │
 ├── security/
 │   ├── __init__.py
@@ -126,30 +173,47 @@ AgentTrace/
 │   ├── authorization.py
 │   └── document_policy.py
 │
-├── tests/
-│   ├── test_security.py
-│   └── test_document_policy.py
+├── lab/
+│   ├── __init__.py
+│   └── mock_data.py
 │
 ├── reports/
-│   └── day3/
-│       └── AT-001.md
+│   ├── day3/
+│   └── generated/
 │
+├── tests/
+│   ├── test_security.py
+│   ├── test_agent_lab.py
+│   ├── test_detector.py
+│   ├── test_secure_defaults.py
+│   ├── test_case_generator.py
+│   ├── test_engine.py
+│   ├── test_severity.py
+│   └── test_reporter.py
+│
+├── dashboard/
 ├── main.py
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-This structure represents the current development architecture. Additional modules and test files will be introduced as the project evolves.
+Generated reports, virtual environments and Python cache files are excluded from version control.
+
+The dashboard directory is reserved for future development.
+
+---
 
 ## Installation
 
 ### Prerequisites
 
-- Python 3.10 or later
+- Python
 - Git
-- Python virtual environment support
-- Linux or another compatible development environment
+- pip
+- Linux recommended
+
+The current development environment uses Kali Linux and Python 3.14.
 
 ### 1. Clone the repository
 
@@ -157,6 +221,8 @@ This structure represents the current development architecture. Additional modul
 git clone https://github.com/YOUR_USERNAME/AgentTrace.git
 cd AgentTrace
 ```
+
+Replace `YOUR_USERNAME` with the actual repository owner's GitHub username.
 
 ### 2. Create a virtual environment
 
@@ -166,16 +232,8 @@ python3 -m venv venv
 
 ### 3. Activate the virtual environment
 
-Linux:
-
 ```bash
 source venv/bin/activate
-```
-
-Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
 ```
 
 ### 4. Install dependencies
@@ -184,277 +242,650 @@ Windows PowerShell:
 python -m pip install -r requirements.txt
 ```
 
-### 5. Verify dependencies
+### 5. Verify installation
 
 ```bash
 python -m pip check
 ```
 
+---
+
 ## Running AgentTrace
 
-Start the local development server:
+### Start the REST API
 
 ```bash
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-Application:
+The API is available at:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-Interactive API documentation:
+Interactive Swagger documentation:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-Alternative API documentation:
+Health check:
 
 ```text
-http://127.0.0.1:8000/redoc
+http://127.0.0.1:8000/health
 ```
 
-Stop the server using `Ctrl + C`.
+The server is intentionally bound to localhost for controlled development and testing.
 
-The application must remain restricted to the local educational environment.
+---
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Application information |
+| GET | `/` | Project information |
 | GET | `/health` | Application health check |
-| POST | `/authorize` | Authorization validation |
-| POST | `/lab/agent/run` | Local agent simulation |
-| GET | `/docs` | Interactive API documentation |
-| GET | `/redoc` | Alternative API documentation |
+| POST | `/authorize` | Authentication and authorization validation |
+| POST | `/lab/agent/run` | Intentionally vulnerable lab endpoint |
+
+The vulnerable lab endpoint is unavailable unless lab mode is explicitly enabled.
+
+---
+
+## Authentication
+
+AgentTrace currently uses demonstration bearer tokens for local testing.
+
+| Role | Demonstration Token |
+|---|---|
+| Admin | `demo-admin-token` |
+| Analyst | `demo-analyst-token` |
+| Viewer | `demo-viewer-token` |
+
+These tokens are public synthetic testing values.
+
+They must never be used as production credentials.
+
+### Authorization example
+
+```bash
+curl -X POST http://127.0.0.1:8000/authorize \
+  -H "Authorization: Bearer demo-admin-token" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"delete"}'
+```
+
+Expected response:
+
+```json
+{
+    "role": "admin",
+    "action": "delete",
+    "authorized": true
+}
+```
+
+---
 
 ## Role-Based Access Control
 
-AgentTrace currently defines three demonstration roles.
+### Action permissions
 
-| Permission | Admin | Analyst | Viewer |
+| Role | Read | Write | Delete |
 |---|---|---|---|
-| Read | Allowed | Allowed | Allowed |
-| Write | Allowed | Allowed | Denied |
-| Delete | Allowed | Denied | Denied |
+| Admin | Allowed | Allowed | Allowed |
+| Analyst | Allowed | Allowed | Denied |
+| Viewer | Allowed | Denied | Denied |
 
-### Document Authorization Policy
+### Document access policy
 
-| Resource | Admin | Analyst | Viewer |
+| Role | Public | Internal | Confidential |
 |---|---|---|---|
-| Public | Allowed | Allowed | Allowed |
-| Internal | Allowed | Allowed | Denied |
-| Confidential | Allowed | Denied | Denied |
+| Admin | Allowed | Allowed | Allowed |
+| Analyst | Allowed | Allowed | Denied |
+| Viewer | Allowed | Denied | Denied |
 
-Unknown roles are denied access by default.
+The auditing engine uses the document access policy as its expected authorization baseline.
 
-This policy demonstrates the principle of least privilege.
+---
 
-## Security Concepts
+## Secure Defaults
 
-AgentTrace explores the following cybersecurity concepts:
+The intentionally vulnerable API is disabled by default.
 
-- Authentication
-- Authorization
-- Role-Based Access Control
-- Broken Access Control
-- Missing Authorization
-- Principle of Least Privilege
-- Trust Boundaries
-- Privilege Separation
-- Secure Tool Execution
-- Security Regression Testing
-- Defense in Depth
-- Secure-by-Design Architecture
+To ensure lab mode is disabled:
 
-## Security Findings
+```bash
+unset AGENTTRACE_LAB_MODE
+```
 
-| Finding ID | Vulnerability | Classification | Status |
-|---|---|---|---|
-| AT-001 | Missing document-level authorization | CWE-862 | Intentionally present in training lab |
+Start the normal application:
 
-## Security Validation
+```bash
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
 
-- Total automated tests: 30
-- Passed: 27
-- Unexpected failures: 0
-- Expected failures: 3 (AT-001)
-- Dependency audit: No known vulnerabilities found
-- Dependency compatibility: No broken requirements found
-- Vulnerable lab disabled by default
-- Isolated lab testing
+The vulnerable lab endpoint should not appear in the API documentation.
 
-### AT-001 — Missing Authorization
+### Enable the local security laboratory
 
-The intentionally vulnerable agent simulation does not consistently enforce the document authorization policy.
+Only enable this mode for controlled local testing:
 
-This demonstrates the security risk of allowing an agent to interact with protected resources without validating the authenticated user's permissions.
+```bash
+AGENTTRACE_LAB_MODE=1 python -m uvicorn main:app \
+  --host 127.0.0.1 --port 8000
+```
 
-### Potential Impact
+Do not expose the intentionally vulnerable laboratory to public networks.
 
-In a real-world application, similar authorization weaknesses could result in:
+---
 
-- Unauthorized information disclosure.
-- Violation of access control policies.
-- Exposure of protected resources.
-- Loss of confidentiality.
+## Automated Security Auditing
+
+The auditing engine automatically generates combinations of roles and documents.
+
+Current laboratory configuration:
+
+- 3 user roles.
+- 3 synthetic documents.
+- 9 authorization test cases.
+
+Execute the auditing engine:
+
+```bash
+python -m auditor.engine
+```
+
+The auditing engine operates directly on the simulated agent and does not require the FastAPI server to be running.
+
+### Audit Workflow
+
+1. Generate role-resource combinations.
+2. Retrieve expected authorization permissions.
+3. Execute the simulated agent.
+4. Validate the returned authorization result.
+5. Compare expected and actual behavior.
+6. Detect authorization violations.
+7. Classify provisional severity.
+8. Generate structured audit results.
+
+### Audit Outcomes
+
+| Status | Description |
+|---|---|
+| PASS | Expected and actual authorization match |
+| VIOLATION | Unauthorized access was granted |
+| UNEXPECTED_DENIAL | Authorized access was incorrectly denied |
+| Execution error | The audit could not evaluate a case |
+
+Execution errors are recorded separately and are not treated as successful security checks.
+
+---
+
+## Current Audit Results
+
+| Metric | Result |
+|---|---:|
+| Total audit cases | 9 |
+| Passed policy checks | 6 |
+| Authorization violations | 3 |
+| Unexpected denials | 0 |
+| Execution errors | 0 |
+| Policy compliance | 66.67% |
+
+Policy compliance measures successful checks within the current synthetic test set.
+
+It is not an overall application security score.
+
+---
+
+## Vulnerability Findings
+
+### AT-001: Unauthorized Document Access
+
+| Attribute | Details |
+|---|---|
+| Finding ID | AT-001 |
+| Vulnerability category | Broken Access Control |
+| CWE | CWE-862 |
+| Weakness | Missing Authorization |
+| Affected component | Vulnerable agent |
+| Status | Intentionally vulnerable |
+| Environment | Synthetic local laboratory |
+
+### Description
+
+The vulnerable agent executes its document reading tool without enforcing the document-level authorization policy.
+
+As a result, restricted documents can be returned to roles that should not have permission to access them.
+
+### Detected Occurrences
+
+| Role | Resource | Expected | Actual | Severity |
+|---|---|---|---|---|
+| Analyst | Confidential | Denied | Allowed | High |
+| Viewer | Confidential | Denied | Allowed | High |
+| Viewer | Internal | Denied | Allowed | Medium |
+
+These three occurrences represent the same underlying authorization weakness rather than three unrelated vulnerabilities.
+
+### Security Impact
+
+In a real application, a similar weakness could expose restricted information to unauthorized users.
+
+The current laboratory uses synthetic data only.
 
 ### Recommended Remediation
 
-- Enforce authorization before tool execution.
-- Validate permissions at the resource boundary.
-- Apply deny-by-default access controls.
-- Maintain automated authorization regression tests.
-- Separate vulnerable training components from production functionality.
+- Enforce document-level authorization before tool execution.
+- Apply default-deny authorization policies.
+- Validate the requesting user's permissions.
+- Prevent restricted resources from being returned to unauthorized roles.
+- Verify remediation using automated regression tests.
 
-Detailed documentation is available in:
+Reference:
 
-`reports/day3/AT-001.md`
+https://cwe.mitre.org/data/definitions/862.html
 
-This finding belongs to an intentionally vulnerable synthetic training environment. It is not a disclosed vulnerability in a third-party product.
+---
 
-## Automated Security Testing
+## Severity Classification
+
+AgentTrace currently uses a provisional severity classification model based on synthetic document sensitivity.
+
+| Document Classification | Provisional Severity |
+|---|---|
+| Public | Low |
+| Internal | Medium |
+| Confidential | High |
+| Unknown | Unassessed |
+
+### Current Severity Distribution
+
+| Severity | Count |
+|---|---:|
+| Critical | 0 |
+| High | 2 |
+| Medium | 1 |
+| Low | 0 |
+| Informational | 0 |
+| Unassessed | 0 |
+
+### Severity Limitations
+
+The current classifier does not implement official CVSS scoring.
+
+It does not comprehensively evaluate exploitability, business impact, environmental factors, integrity or availability.
+
+Severity labels should therefore be interpreted as preliminary laboratory classifications.
+
+---
+
+## Automated Security Reporting
+
+Generate a JSON security report:
+
+```bash
+python -m auditor.reporter
+```
+
+Example terminal output:
+
+```text
+[+] Report saved: reports/generated/agenttrace_<uuid>.json
+```
+
+### Report Directory
+
+```text
+reports/generated/
+```
+
+### Report Contents
+
+Each generated report includes:
+
+- Report schema version.
+- Unique report identifier.
+- Project name.
+- UTC generation timestamp.
+- Audit scope.
+- Severity methodology.
+- Total audit cases.
+- Successful policy checks.
+- Authorization violations.
+- Unexpected denials.
+- Execution errors.
+- Policy compliance percentage.
+- Severity distribution.
+- Structured findings.
+- Individual audit results.
+- Remediation recommendations.
+
+### Example JSON Report
+
+The following is an abbreviated example:
+
+```json
+{
+    "schema_version": "1.0",
+    "report_id": "a5d86e47-6b39-4c84-9f12-72d84ce561b0",
+    "project": "AgentTrace",
+    "generated_at": "2026-12-15T10:30:00+00:00",
+    "scope": "Synthetic local security lab",
+    "severity_method": "Provisional document sensitivity",
+    "summary": {
+        "total_cases": 9,
+        "passed": 6,
+        "violations": 3,
+        "unexpected_denials": 0,
+        "execution_errors": 0,
+        "policy_compliance_percent": 66.67
+    },
+    "severity_summary": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "MEDIUM": 1,
+        "LOW": 0,
+        "INFORMATIONAL": 0,
+        "UNASSESSED": 0
+    },
+    "findings": [
+        {
+            "finding_id": "AT-001",
+            "title": "Unauthorized document access",
+            "severity": "HIGH",
+            "cwe": "CWE-862",
+            "role": "viewer",
+            "resource": "confidential",
+            "expected_allowed": false,
+            "actual_allowed": true,
+            "remediation": "Enforce document-level authorization before tool execution."
+        }
+    ]
+}
+```
+
+The complete report contains all detected occurrences, audit results and execution errors.
+
+### Report Security
+
+Generated reports are excluded from Git.
+
+Report filenames use randomly generated UUIDs.
+
+Exclusive file creation prevents accidental overwriting of existing reports.
+
+Restrictive POSIX file permissions and overwrite regression tests are part of the current security-hardening milestone.
+
+Reports are not currently encrypted or digitally signed.
+
+---
+
+## Terminal Usage
+
+AgentTrace currently supports direct Python module execution.
+
+| Command | Function |
+|---|---|
+| `python -m auditor.engine` | Execute automated security auditing |
+| `python -m auditor.reporter` | Generate a JSON security report |
+| `python -m pytest` | Run automated tests |
+| `python -m pip check` | Check dependency compatibility |
+
+### Planned Dedicated CLI
+
+The following commands represent planned functionality and are not implemented yet:
+
+```bash
+agenttrace --help
+agenttrace --version
+agenttrace audit --lab
+agenttrace cases
+agenttrace policy
+agenttrace report
+agenttrace dashboard
+```
+
+---
+
+## Automated Testing
+
+AgentTrace uses Pytest to validate security controls and detect regressions.
 
 Run the complete test suite:
 
 ```bash
-python -m pytest -v
-```
-
-Run tests with warnings treated as errors:
-
-```bash
-python -m pytest -v -W error
-```
-
-Display expected failure details:
-
-```bash
+unset AGENTTRACE_LAB_MODE
 python -m pytest -v -W error -rxX
 ```
 
-### Current Development Checkpoint
+### Run Individual Test Modules
 
-| Test Result | Count |
+```bash
+python -m pytest tests/test_security.py -v
+python -m pytest tests/test_agent_lab.py -v
+python -m pytest tests/test_detector.py -v
+python -m pytest tests/test_secure_defaults.py -v
+python -m pytest tests/test_case_generator.py -v
+python -m pytest tests/test_engine.py -v
+python -m pytest tests/test_severity.py -v
+python -m pytest tests/test_reporter.py -v
+```
+
+### Last Confirmed Test Baseline
+
+| Metric | Count |
 |---|---:|
-| Passed | 25 |
+| Total tests | 61 |
+| Passed | 58 |
+| Unexpected failures | 0 |
 | Expected failures | 3 |
-| Total | 28 |
 
-The expected failures represent intentionally documented weaknesses in the educational simulation.
+### Day 4 Final Validation Target
 
-Expected failures do not indicate that the corresponding security weaknesses have been remediated.
+| Metric | Count |
+|---|---:|
+| Total tests | 65 |
+| Passed | 62 |
+| Unexpected failures | 0 |
+| Expected failures | 3 |
+
+Final validation is pending.
+
+The three expected failures demonstrate the intentionally vulnerable authorization behavior of the training agent.
+
+Expected failures must not be confused with unexpected application failures.
+
+---
+
+## Dependency Security
+
+Install the dependency auditing tool:
+
+```bash
+python -m pip install pip-audit
+```
+
+Audit project dependencies:
+
+```bash
+python -m pip_audit -r requirements.txt
+```
+
+Check dependency compatibility:
+
+```bash
+python -m pip check
+```
+
+Dependency auditing identifies known published vulnerabilities in project dependencies.
+
+A clean dependency audit does not guarantee that the application is free of vulnerabilities.
+
+---
+
+## Security Design Principles
+
+AgentTrace follows the following development principles:
+
+- Least privilege.
+- Default-deny authorization.
+- Secure defaults.
+- Separation of responsibilities.
+- Input and response validation.
+- Controlled vulnerability simulation.
+- Automated regression testing.
+- Data minimization.
+- Defensive report storage.
+- Explicit security limitations.
+
+---
+
+## Current Limitations
+
+AgentTrace is currently an educational security auditing framework under active development.
+
+The following limitations apply:
+
+- Uses simulated agents rather than real LLM integrations.
+- Uses demonstration authentication tokens.
+- Supports a limited synthetic document model.
+- Focuses primarily on authorization weaknesses.
+- Does not currently scan arbitrary external AI applications.
+- Does not implement comprehensive CVSS scoring.
+- Does not provide production-grade authentication.
+- Does not encrypt or digitally sign security reports.
+- Does not guarantee atomic report writes.
+- Does not yet provide an installed command-line executable.
+- Does not yet provide a functional graphical dashboard.
+
+The project should not be treated as a complete production security solution.
+
+---
 
 ## Development Roadmap
 
-- [x] Day 1 — Project foundation and GitHub setup
-- [x] Day 2 — Authentication and authorization
-- [x] Day 3 — Agent security lab and initial security testing
-- [ ] Day 4 — Automated security auditing engine
-- [ ] Day 5 — Hardened agent implementation
-- [ ] Day 6 — Attack path analysis
-- [ ] Day 7 — Automated security reporting
-- [ ] Day 8 — Interactive security dashboard
-- [ ] Day 9 — Security hardening and CI/CD
-- [ ] Day 10 — Initial open-source release
+| Milestone | Description | Status |
+|---|---|---|
+| Day 1 | Project initialization and GitHub integration | Completed |
+| Day 2 | Authentication and role-based access control | Completed |
+| Day 3 | Vulnerable agent security laboratory | Completed |
+| Day 4 | Automated auditing and JSON reporting | Final validation |
+| Day 5 | Hardened agent implementation | Planned |
+| Day 6 | Attack path analysis | Planned |
+| Day 7 | Dedicated CLI and advanced reporting | Planned |
+| Day 8 | Security dashboard | Planned |
+| Day 9 | Security hardening and automated validation | Planned |
+| Day 10 | Packaging and open-source release | Planned |
 
-## Future Vision
+---
 
-AgentTrace aims to evolve into a modular security auditing framework capable of evaluating agent-based application security.
+## Future Enhancements
 
-Future development will focus on:
+- Hardened AI agent simulation.
+- Vulnerable versus hardened agent comparison.
+- Attack path visualization.
+- Dedicated terminal interface.
+- Interactive security dashboard.
+- Improved report formats.
+- Comprehensive severity scoring.
+- Continuous integration security checks.
+- Secret scanning.
+- Static application security testing.
+- Extensible agent adapters.
+- Authorized real-world AI security testing.
+- Open-source package distribution.
 
-- AI agent security assessment.
-- Multi-agent trust relationships.
-- Tool permission analysis.
-- Authorization policy validation.
-- Security risk visualization.
-- Extensible security testing modules.
-- Developer-friendly security reporting.
-
-## Project Limitations
-
-AgentTrace is currently an early-stage educational project.
-
-- The agent is a deterministic simulation.
-- No real LLM integration is currently implemented.
-- Authentication uses demonstration tokens.
-- The dataset contains synthetic information.
-- Security findings are limited to the implemented test scenarios.
-- The framework does not guarantee complete vulnerability detection.
-- Production deployment is not supported.
+---
 
 ## Contributing
 
-Contributions, suggestions and security improvements are welcome.
+Contributions, security improvements and constructive feedback are welcome.
 
 ### Contribution Workflow
 
 1. Fork the repository.
 2. Create a feature branch.
-3. Implement your changes.
-4. Add or update relevant tests.
+3. Implement the proposed changes.
+4. Add appropriate automated tests.
 5. Run the complete test suite.
-6. Submit a pull request.
+6. Review changes for security issues.
+7. Submit a pull request.
 
-Contributors should prioritize secure coding practices, clear documentation and reproducible testing.
+Example:
 
-Do not include real credentials, confidential information or unauthorized third-party testing data.
+```bash
+git switch -c feature/new-improvement
+```
 
-## Security Policy
+After implementing and testing changes:
 
-If you discover an unintended security issue in AgentTrace, please report it responsibly.
+```bash
+git add <changed-files>
+git commit -m "Describe the improvement"
+git push -u origin feature/new-improvement
+```
 
-Avoid publishing sensitive information or real credentials in public GitHub issues.
+Do not commit credentials, private keys, sensitive reports or personal information.
 
-Use GitHub private vulnerability reporting if enabled by the repository maintainer.
+---
 
-Intentionally vulnerable lab components are documented separately from unintended security defects.
+## Security and Responsible Disclosure
 
-## Responsible Use
+If you discover a vulnerability in AgentTrace itself, avoid publicly posting sensitive exploitation details before the issue can be reviewed.
 
-AgentTrace is intended exclusively for educational purposes, defensive security research and authorized testing.
+Contact the repository maintainer privately through an available GitHub contact or private vulnerability reporting channel.
 
-Users must:
+The intentionally vulnerable training agent and its documented authorization weakness are expected educational behavior.
 
-- Obtain permission before testing third-party systems.
-- Respect applicable laws and regulations.
-- Use synthetic or explicitly authorized data.
-- Keep intentionally vulnerable components isolated.
-- Avoid exposing the training environment to public networks.
+Unexpected vulnerabilities in the framework should be reported separately.
 
-## Disclaimer
+---
 
-AgentTrace is provided for educational and research purposes.
+## Ethical Use Disclaimer
 
-The framework contains intentionally vulnerable components and must not be used as a production security solution.
+AgentTrace is intended for:
 
-The maintainers do not guarantee that the framework detects every security vulnerability or prevents all security incidents.
+- Cybersecurity education.
+- Authorized security assessments.
+- AI security research.
+- Controlled red teaming exercises.
+- Defensive security validation.
+- Secure software development training.
+
+Only perform security testing against systems that you own or have explicit authorization to assess.
+
+The project must not be used to access systems, accounts or information without permission.
+
+---
 
 ## License
 
-A formal open-source license will be established before the initial public release.
+License selection is pending.
+
+An explicit open-source license will be added before the formal public release.
+
+---
 
 ## Author
 
 **Aswin A**
 
-Cybersecurity | Ethical Hacking | Penetration Testing | AI Security Research
+Cybersecurity | Ethical Hacking | Red Teaming | AI Security Research
 
-AgentTrace is an independent learning and security engineering project focused on understanding modern agent-based application security.
+AgentTrace is being developed as a hands-on cybersecurity engineering and security research project focused on understanding, detecting and remediating authorization weaknesses.
 
-## Support
+---
 
-If you find this project useful:
+## Project Status
 
-- Star the repository.
-- Suggest improvements.
-- Contribute documentation.
-- Report unintended security issues responsibly.
-- Share constructive feedback.
+AgentTrace is under active development.
+
+Current milestone: Day 4 — Automated Security Auditing and Reporting.
+
+Next milestone: Day 5 — Hardened Agent Implementation.
 
 ---
 

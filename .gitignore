@@ -55,3 +55,6 @@ Thumbs.db
 *.tmp
 *.swp
 *.bak
+
+# Automatically generated security reports
+reports/generated/
