@@ -9,7 +9,7 @@
 ![FastAPI](https://img.shields.io/badge/Framework-FastAPI-009688)
 ![Platform](https://img.shields.io/badge/Platform-Linux-orange)
 ![Security](https://img.shields.io/badge/Focus-AI_Security-red)
-![Tests](https://img.shields.io/badge/Verified_Baseline-58_Passed-green)
+![Tests](https://img.shields.io/badge/Tests-62_Passed-green)
 
 ---
 
@@ -611,6 +611,12 @@ The complete report contains all detected occurrences, audit results and executi
 
 ### Report Security
 
+Newly generated reports use restrictive POSIX file
+
+permissions (0600), with exclusive file creation to
+
+prevent accidental overwriting.
+
 Generated reports are excluded from Git.
 
 Report filenames use randomly generated UUIDs.
@@ -674,31 +680,24 @@ python -m pytest tests/test_severity.py -v
 python -m pytest tests/test_reporter.py -v
 ```
 
-### Last Confirmed Test Baseline
+### Day 4 Security Validation
 
-| Metric | Count |
+| Metric | Result |
 |---|---:|
-| Total tests | 61 |
-| Passed | 58 |
-| Unexpected failures | 0 |
-| Expected failures | 3 |
-
-### Day 4 Final Validation Target
-
-| Metric | Count |
-|---|---:|
-| Total tests | 65 |
+| Total automated tests | 65 |
 | Passed | 62 |
 | Unexpected failures | 0 |
 | Expected failures | 3 |
+| Test execution time | 0.72 seconds |
+| Known dependency vulnerabilities | None found |
+| Dependency compatibility | Passed |
 
-Final validation is pending.
+The three expected failures represent intentional
+authorization weaknesses in the synthetic training agent.
 
-The three expected failures demonstrate the intentionally vulnerable authorization behavior of the training agent.
+A successful test suite and dependency audit do not
+guarantee the absence of security vulnerabilities.
 
-Expected failures must not be confused with unexpected application failures.
-
----
 
 ## Dependency Security
 
