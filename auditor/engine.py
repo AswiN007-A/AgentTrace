@@ -2,6 +2,7 @@ from agent.vulnerable_agent import VulnerableAgent
 from auditor.case_generator import generate_audit_cases
 from auditor.detector import detect_authorization_violation
 from auditor.models import SecurityFinding
+from auditor.severity import classify_severity
 
 
 def run_audit() -> dict:
@@ -32,7 +33,7 @@ def run_audit() -> dict:
                 security_finding = SecurityFinding(
                     finding_id=finding["finding_id"],
                     title=finding["title"],
-                    severity=finding["severity"].upper(),
+                    severity=classify_severity(case.document_id),
                     cwe=finding["cwe"],
                     role=finding["role"],
                     resource=finding["document_id"],
