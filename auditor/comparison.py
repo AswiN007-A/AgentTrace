@@ -1,4 +1,5 @@
 from auditor.engine import run_audit
+from auditor.evidence import validate_evidence
 
 
 def finding_key(finding: dict) -> tuple[str, str, str]:
@@ -86,6 +87,8 @@ def validate_audit(report: dict) -> None:
         raise ValueError(
             "Duplicate findings detected"
         )
+
+    validate_evidence(report)
 
 
 def calculate_compliance(report: dict) -> float:
@@ -217,4 +220,3 @@ if __name__ == "__main__":
     print(
         json.dumps(comparison, indent=4)
     )
-
