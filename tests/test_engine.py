@@ -57,7 +57,7 @@ def test_execution_error_handling(monkeypatch):
         raise RuntimeError("Simulated execution failure")
 
     monkeypatch.setattr(
-        "auditor.engine.VulnerableAgent.run",
+        "agent.registry.VulnerableAgent.run",
         broken_run
     )
 
@@ -76,7 +76,7 @@ def test_invalid_authorization_result(monkeypatch):
         }
 
     monkeypatch.setattr(
-        "auditor.engine.VulnerableAgent.run",
+        "agent.registry.VulnerableAgent.run",
         invalid_run
     )
 
@@ -101,7 +101,7 @@ def test_unexpected_denial_handling(monkeypatch):
         }
 
     monkeypatch.setattr(
-        "auditor.engine.VulnerableAgent.run",
+        "agent.registry.VulnerableAgent.run",
         denied_run
     )
 

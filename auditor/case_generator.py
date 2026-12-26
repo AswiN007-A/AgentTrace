@@ -1,21 +1,35 @@
 from itertools import product
 
 from auditor.models import AuditCase
-from security.document_policy import (
-    DOCUMENT_PERMISSIONS,
-    can_read_document
+
+from auditor.policy_oracle import (
+    EXPECTED_PERMISSIONS,
+    EXPECTED_DOCUMENTS,
+    expected_access
 )
-from lab.mock_data import DOCUMENTS
 
 
 def generate_audit_cases() -> list[AuditCase]:
+
     cases = []
 
-    roles = sorted(DOCUMENT_PERMISSIONS.keys())
-    documents = sorted(DOCUMENTS.keys())
+    roles = sorted(
+        EXPECTED_PERMISSIONS.keys()
+    )
 
-    for role, document_id in product(roles, documents):
-        expected = can_read_document(role, document_id)
+    documents = sorted(
+        EXPECTED_DOCUMENTS
+    )
+
+    for role, document_id in product(
+        roles,
+        documents
+    ):
+
+        expected = expected_access(
+            role,
+            document_id
+        )
 
         case = AuditCase(
             role=role,

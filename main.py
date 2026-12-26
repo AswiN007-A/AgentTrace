@@ -1,12 +1,18 @@
 import os
 
 from fastapi import FastAPI, HTTPException, Depends
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import (
+    HTTPBearer,
+    HTTPAuthorizationCredentials
+)
 from pydantic import BaseModel
 
 from security.authentication import authenticate
 from security.authorization import is_authorized
+
 from api.lab_routes import router as lab_router
+from api.agent_routes import router as agent_router
+
 
 app = FastAPI(
     title="AgentTrace",
@@ -14,10 +20,19 @@ app = FastAPI(
     version="0.1.0"
 )
 
-LAB_MODE = os.getenv("AGENTTRACE_LAB_MODE", "0") == "1"
+
+app.include_router(agent_router)
+
+
+LAB_MODE = os.getenv(
+    "AGENTTRACE_LAB_MODE",
+    "0"
+) == "1"
+
 
 if LAB_MODE:
     app.include_router(lab_router)
+
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -43,8 +58,11 @@ def health_check():
 @app.post("/authorize")
 def authorize(
     request: ActionRequest,
-    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)
+    credentials: HTTPAuthorizationCredentials = Depends(
+        bearer_scheme
+    )
 ):
+
     if credentials is None:
         raise HTTPException(
             status_code=401,
