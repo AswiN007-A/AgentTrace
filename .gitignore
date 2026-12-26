@@ -52,8 +52,9 @@ dist/
 Thumbs.db
 
 # Temporary files
-*.tmp
 *.swp
+*.swo
+*.tmp
 *.bak
 
 # Automatically generated security reports
